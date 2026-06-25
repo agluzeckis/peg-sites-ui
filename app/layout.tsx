@@ -1,14 +1,24 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Lato } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
+export const metadata: Metadata = {
+  title: {
+    default: "Premier Education",
+    template: "%s | Premier Education",
+  },
+  description: "Reliable breakfast and after-school care that fits around your day.",
+}
 
-const fontMono = Geist_Mono({
+const lato = Lato({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["300", "400", "700", "900"],
+  variable: "--font-sans",
 })
 
 export default function RootLayout({
@@ -17,13 +27,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
-    >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" suppressHydrationWarning className={cn("antialiased", lato.variable, "font-sans")}>
+      <body className="flex min-h-screen flex-col">
+        <ThemeProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )
